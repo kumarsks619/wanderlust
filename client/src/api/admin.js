@@ -1,104 +1,96 @@
-import axios from 'axios'
+import apiClient, { createAuthHeaders } from './apiClient'
 
-import { SERVER_ADMIN_URL } from '../constants/urls'
+// Get all services from the backend
+export const getServices = () => 
+    apiClient.get('/admin/service/get-services')
 
-export const getServices = () => axios.get(`${SERVER_ADMIN_URL}/service/get-services`)
+// Fetch individual service details
 export const getService = (serviceID) =>
-    axios.get(`${SERVER_ADMIN_URL}/service/get-service/${serviceID}`)
+    apiClient.get(`/admin/service/get-service/${serviceID}`)
 
+// Handle admin login
 export const adminLogin = (adminDetails) =>
-    axios.post(`${SERVER_ADMIN_URL}/login`, adminDetails)
+    apiClient.post('/admin/login', adminDetails)
 
+// Add new service (admin only)
 export const addService = (serviceDetails, adminToken) =>
-    axios.post(`${SERVER_ADMIN_URL}/service/add`, serviceDetails, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.post('/admin/service/add', serviceDetails, {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
 
+// Remove a service
 export const deleteService = (adminToken, serviceID) =>
-    axios.delete(`${SERVER_ADMIN_URL}/service/delete-service/${serviceID}`, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.delete(`/admin/service/delete-service/${serviceID}`, {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
 
+// Get all bookings for admin dashboard
 export const getBookings = (adminToken) =>
-    axios.get(`${SERVER_ADMIN_URL}/get-bookings`, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.get('/admin/get-bookings', {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
 
+// Fetch user enquiries
 export const getEnquiries = (adminToken) =>
-    axios.get(`${SERVER_ADMIN_URL}/get-enquiries`, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.get('/admin/get-enquiries', {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
 
+// Delete an enquiry
 export const deleteEnquiry = (adminToken, enquiryID) =>
-    axios.delete(`${SERVER_ADMIN_URL}/delete-enquiry/${enquiryID}`, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.delete(`/admin/delete-enquiry/${enquiryID}`, {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
 
-export const getTrending = () => axios.get(`${SERVER_ADMIN_URL}/service/get-trending`)
+// Get trending destinations
+export const getTrending = () => 
+    apiClient.get('/admin/service/get-trending')
 
+// Add carousel image
 export const addCarousel = (carouselDetails, adminToken) =>
-    axios.post(`${SERVER_ADMIN_URL}/add-carousel`, carouselDetails, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.post('/admin/add-carousel', carouselDetails, {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
 
-export const getCarousel = () => axios.get(`${SERVER_ADMIN_URL}/get-carousel`)
+// Get homepage carousel images
+export const getCarousel = () => 
+    apiClient.get('/admin/get-carousel')
 
 export const deleteCarousel = (adminToken, carouselID) =>
-    axios.delete(`${SERVER_ADMIN_URL}/delete-carousel/${carouselID}`, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.delete(`/admin/delete-carousel/${carouselID}`, {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
 
 export const addAdvtBanner = (advtData, adminToken) =>
-    axios.post(`${SERVER_ADMIN_URL}/advt`, advtData, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.post('/admin/advt', advtData, {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
 
-export const getAdvtBanner = () => axios.get(`${SERVER_ADMIN_URL}/advt`)
+export const getAdvtBanner = () => 
+    apiClient.get('/admin/advt')
 
 export const deleteAdvtBanner = (adminToken, advtID) =>
-    axios.delete(`${SERVER_ADMIN_URL}/advt/${advtID}`, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.delete(`/admin/advt/${advtID}`, {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
 
 export const addDestination = (destinationDetails, adminToken) =>
-    axios.post(`${SERVER_ADMIN_URL}/create-own`, destinationDetails, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.post('/admin/create-own', destinationDetails, {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
 
-export const getDestinations = () => axios.get(`${SERVER_ADMIN_URL}/create-own`)
+export const getDestinations = () => 
+    apiClient.get('/admin/create-own')
 
-export const getPrices = () => axios.get(`${SERVER_ADMIN_URL}/create-own/price`)
+export const getPrices = () => 
+    apiClient.get('/admin/create-own/price')
 
 export const updatePrices = (prices, adminToken) =>
-    axios.post(`${SERVER_ADMIN_URL}/create-own/price`, prices, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.post('/admin/create-own/price', prices, {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
 
 export const getCustoms = (adminToken) =>
-    axios.get(`${SERVER_ADMIN_URL}/create-own/custom`, {
-        headers: {
-            authorization: `admin ${adminToken}`,
-        },
+    apiClient.get('/admin/create-own/custom', {
+        headers: createAuthHeaders(adminToken, 'admin'),
     })
